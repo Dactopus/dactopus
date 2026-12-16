@@ -25,7 +25,9 @@ dependencies = [
     "dbt-clickhouse~=1.10.0",
     "dbt-core~=1.11.0",
     # While its major version is 0, a minor release may change its Python API.
-    "dactopus-ossie-clickhouse[mcp]~=0.17.0",
+    # Until 0.20.0 is released, [tool.uv.sources] pins an unreleased commit;
+    # at 0.20.0 this becomes ~=0.20.0 and that source goes.
+    "dactopus-ossie-clickhouse[mcp]>=0.19.0",
     "google-auth>=2.30",
     "google-cloud-bigquery-storage[pyarrow]>=2.27",
     "pyyaml>=6",
@@ -54,6 +56,12 @@ dev = ["pytest>=8", "ruff>=0.6"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+# The executor's main, synced before its 0.20.0 release. uv sync and CI
+# install this commit; the wheel's metadata carries only the requirement
+# above, since PyPI refuses a git dependency. Goes away at 0.20.0.
+[tool.uv.sources]
+dactopus-ossie-clickhouse = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse", rev = "adff063bbc84cd8fb78096d6e6a672313daf02f6" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dactopus"]

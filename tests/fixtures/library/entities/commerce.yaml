@@ -6,4 +6,4 @@ datasets:
     primary_key: [order_id]
     fields:
       - name: order_id
-        expression: {dialects: [{dialect: ANSI_SQL, expression: order_id}]}
+        expression: {nonportable_dialects: [{dialect: ANSI_SQL, expression: order_id}]}
