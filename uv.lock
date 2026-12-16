@@ -477,7 +477,7 @@ dev = [
 requires-dist = [
     { name = "certifi", specifier = ">=2024.2" },
     { name = "clickhouse-connect", extras = ["arrow"], specifier = ">=0.8" },
-    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=3559c08babc2a49ab742ed50248d396acdbd757d" },
+    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], specifier = "~=0.20.0" },
     { name = "dbt-clickhouse", specifier = "~=1.10.0" },
     { name = "dbt-core", specifier = "~=1.11.0" },
     { name = "google-auth", specifier = ">=2.30" },
@@ -494,13 +494,17 @@ dev = [
 
 [[package]]
 name = "dactopus-ossie-clickhouse"
-version = "0.19.0"
-source = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=3559c08babc2a49ab742ed50248d396acdbd757d#3559c08babc2a49ab742ed50248d396acdbd757d" }
+version = "0.20.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "clickhouse-connect" },
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "sqlglot" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/4a/5d/58ff635977f84d6853784d0b7dc3a16e2ddeff94dd9f133df81c69cd65a8/dactopus_ossie_clickhouse-0.20.0.tar.gz", hash = "sha256:bc7d525581a60dd25df849641e02b13022d6b549e7231d1e451c0d632756dfa2", size = 484183, upload-time = "2026-12-16T19:28:06.816Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5b/e8/20a12aa06b1c1230fd70794c663e365eed9808aa8f42e165e83e8fb6744e/dactopus_ossie_clickhouse-0.20.0-py3-none-any.whl", hash = "sha256:4e5ab3e34aa35b393d8c81a40a2f7d2c12e62af7778610d058e87b5aea1bfab1", size = 134826, upload-time = "2026-12-16T19:28:05.408Z" },
 ]
 
 [package.optional-dependencies]
