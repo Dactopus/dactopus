@@ -183,10 +183,10 @@ datasets:
     primary_key: [order_id]
     fields:
       - name: order_id
-        expression: {dialects: [{dialect: ANSI_SQL, expression: order_id}]}
+        expression: {nonportable_dialects: [{dialect: ANSI_SQL, expression: order_id}]}
 metrics:
   - name: orders
-    expression: {dialects: [{dialect: ANSI_SQL, expression: COUNT(orders.order_id)}]}
+    expression: {nonportable_dialects: [{dialect: ANSI_SQL, expression: COUNT(orders.order_id)}]}
 """
 
 

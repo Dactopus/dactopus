@@ -477,7 +477,7 @@ dev = [
 requires-dist = [
     { name = "certifi", specifier = ">=2024.2" },
     { name = "clickhouse-connect", extras = ["arrow"], specifier = ">=0.8" },
-    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], specifier = "~=0.17.0" },
+    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=adff063bbc84cd8fb78096d6e6a672313daf02f6" },
     { name = "dbt-clickhouse", specifier = "~=1.10.0" },
     { name = "dbt-core", specifier = "~=1.11.0" },
     { name = "google-auth", specifier = ">=2.30" },
@@ -494,17 +494,13 @@ dev = [
 
 [[package]]
 name = "dactopus-ossie-clickhouse"
-version = "0.17.0"
-source = { registry = "https://pypi.org/simple" }
+version = "0.19.0"
+source = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=adff063bbc84cd8fb78096d6e6a672313daf02f6#adff063bbc84cd8fb78096d6e6a672313daf02f6" }
 dependencies = [
     { name = "clickhouse-connect" },
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "sqlglot" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/95/73/356dcc58f202b618cd8da9305d0e4c72556953f2d863074b3bff52c70823/dactopus_ossie_clickhouse-0.17.0.tar.gz", hash = "sha256:f401227f6f6f6d55d9e50448cbc4210c260cc13cdcb06bc97b08fdca2721eb4c", size = 361321, upload-time = "2026-11-13T02:45:04.357Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/93/5f04318423a9b22b3b798800374ea94ceadbfdaff97fb229322633fb77e8/dactopus_ossie_clickhouse-0.17.0-py3-none-any.whl", hash = "sha256:e7783088ddd47a43dae357de0ece3e6b002bd0f65132323ad94a9c86d76a96cf", size = 103340, upload-time = "2026-11-13T02:45:02.894Z" },
 ]
 
 [package.optional-dependencies]
@@ -1695,11 +1691,11 @@ wheels = [
 
 [[package]]
 name = "sqlglot"
-version = "30.31.0"
+version = "30.40.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/89/de/aa6cc05536bec18c7ad7d3def4d724d1d7086cbc9e96dc1e39fdaf83965d/sqlglot-30.31.0.tar.gz", hash = "sha256:448404736cb0ed1335774e34399a3a99d28274778fb718877556fb7d475d8808", size = 6198638, upload-time = "2026-11-10T18:02:51.359Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/3e/18eab3186c09bb3959a9b0ce630f6b3333de266f25bbec7500b7ce60c2cf/sqlglot-30.40.0.tar.gz", hash = "sha256:89be7ff89628da0e61a9ed14fa44df987ec79fab21111acf5b8890721dddc538", size = 6359477, upload-time = "2026-12-10T03:54:25.388Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/68/e351109f7732f193133c67fbf104178f79b534a925db8f69c074fd190c2c/sqlglot-30.31.0-py3-none-any.whl", hash = "sha256:51a876a43edecf8ee6fd4c872cf6713d899c4234256bba0be96a8c7c8d8781e8", size = 811981, upload-time = "2026-11-10T18:02:49.108Z" },
+    { url = "https://files.pythonhosted.org/packages/50/d7/085597b003ca97e84a0471606de5238fbf1e29550f17dcac80aec693367f/sqlglot-30.40.0-py3-none-any.whl", hash = "sha256:508b8a662e360206b1c5559fba2576f081603a54248db888b623f4d8f89b5617", size = 878426, upload-time = "2026-12-10T03:54:22.902Z" },
 ]
 
 [[package]]
