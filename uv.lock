@@ -477,7 +477,7 @@ dev = [
 requires-dist = [
     { name = "certifi", specifier = ">=2024.2" },
     { name = "clickhouse-connect", extras = ["arrow"], specifier = ">=0.8" },
-    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=adff063bbc84cd8fb78096d6e6a672313daf02f6" },
+    { name = "dactopus-ossie-clickhouse", extras = ["mcp"], git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=3559c08babc2a49ab742ed50248d396acdbd757d" },
     { name = "dbt-clickhouse", specifier = "~=1.10.0" },
     { name = "dbt-core", specifier = "~=1.11.0" },
     { name = "google-auth", specifier = ">=2.30" },
@@ -495,7 +495,7 @@ dev = [
 [[package]]
 name = "dactopus-ossie-clickhouse"
 version = "0.19.0"
-source = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=adff063bbc84cd8fb78096d6e6a672313daf02f6#adff063bbc84cd8fb78096d6e6a672313daf02f6" }
+source = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse?rev=3559c08babc2a49ab742ed50248d396acdbd757d#3559c08babc2a49ab742ed50248d396acdbd757d" }
 dependencies = [
     { name = "clickhouse-connect" },
     { name = "pydantic" },
