@@ -2,6 +2,15 @@
 
 The format follows [Common Changelog](https://common-changelog.org); versions follow [Semantic Versioning](https://semver.org), and while the major version is 0, a minor release may change the command line and the configuration file. What an installation does to move to a release: [UPGRADING.md](https://github.com/Dactopus/dactopus/blob/main/UPGRADING.md). Why the runner is built as it is: [docs/design.md](https://github.com/Dactopus/dactopus/blob/main/docs/design.md).
 
+## [0.7.0] - 2026-12-17
+
+_Moving to it takes nothing for the models library v0.13.x; a model of your own must use Ossie 0.3 names, and what agents get through `dactopus serve` changes ([Upgrading](https://github.com/Dactopus/dactopus/blob/main/UPGRADING.md#070))._
+
+### Changed
+
+- Install dactopus-ossie-clickhouse 0.20, which reads Ossie schema 0.3.0 and refuses a model with the key `dialects`, as it was renamed `nonportable_dialects`; joins a `OneToMany` or `OneToOne` relationship in the direction the spec gives and refuses a question two paths answer; returns NULL from `GREATEST` and `LEAST` when an argument is NULL; hides a field or metric that writes `x::type`, `[...]`, `{...}` or a `DATEDIFF` part outside the spec's eight; refuses a tool argument the tool does not take; and prints a zero `Decimal` as `0`. Its [UPGRADING.md](https://github.com/Dactopus/dactopus-ossie-clickhouse/blob/main/UPGRADING.md#0200) has every step and every answer that moves ([#46](https://github.com/Dactopus/dactopus/pull/46))
+- Install dactopus-ossie-clickhouse 0.19 with it, which hides a field that aggregates outside a window, and 0.18, which reads an expression in the `CLICKHOUSE` dialect; both are in the executor's [changelog](https://github.com/Dactopus/dactopus-ossie-clickhouse/blob/main/CHANGELOG.md) ([#46](https://github.com/Dactopus/dactopus/pull/46))
+
 ## [0.6.0] - 2026-11-13
 
 _Moving to it takes the models library v0.13.1, three columns in the input of each Shopify source, and one `dactopus run --reload` of each Shopify source and `--full-refresh` of each WooCommerce source ([Upgrading](https://github.com/Dactopus/dactopus/blob/main/UPGRADING.md#060))._
@@ -112,6 +121,7 @@ _Initial release, a prototype, on the models library v0.8.0 and dactopus-ossie-c
 - Read what the runner needs of a package from its `deployment.yml` in the models library ([#13](https://github.com/Dactopus/dactopus/pull/13))
 - Pass one time zone per installation to the packages and to `serve`, and refuse a Shopify store in another ([#14](https://github.com/Dactopus/dactopus/pull/14))
 
+[0.7.0]: https://github.com/Dactopus/dactopus/releases/tag/v0.7.0
 [0.6.0]: https://github.com/Dactopus/dactopus/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Dactopus/dactopus/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Dactopus/dactopus/releases/tag/v0.4.0

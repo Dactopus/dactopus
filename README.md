@@ -194,6 +194,7 @@ version of the Ossie schema the models are written in.
 
 | Runner | Models library | dactopus-ossie-clickhouse |
 |---|---|---|
+| 0.7 | v0.13.0 or later; v0.13.1 or later with a Shopify source | 0.20 |
 | 0.6 | v0.13.0 or later; v0.13.1 or later with a Shopify source | 0.17 |
 | 0.5 | v0.13.0 or later | 0.16 |
 | 0.4 | v0.12.2 | 0.14 |

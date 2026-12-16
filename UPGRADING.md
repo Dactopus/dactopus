@@ -12,6 +12,34 @@ its installations to that library's
 too: the steps below say what the runner does for them, and the
 library's say what changes in the tables and the models.
 
+## 0.7.0
+
+The runner installs dactopus-ossie-clickhouse 0.20. The models library
+stays at v0.13.0 or later (v0.13.1 with a Shopify source): its models
+load and serve under 0.20 as they are.
+
+- Rename the `dialects` key of every expression to `nonportable_dialects`
+  in a model of your own (`models.path` or a model you add to a union):
+  a model with the old key does not load, and the message names the
+  expression and the new key. The models library's own models do not use
+  the key.
+- Run `dactopus serve` once after the upgrade and read what it writes to
+  stderr about fields and metrics the user is not served. The executor
+  now hides a field or metric that writes `x::type`, `[...]`, `{...}`, a
+  `DATEDIFF`, `DATEADD` or `DATE_TRUNC` part outside the spec's eight, a
+  call of `metric(...)`, or a source of three parts; a model of your own
+  that does is rewritten as the executor's
+  [UPGRADING.md for 0.20.0](https://github.com/Dactopus/dactopus-ossie-clickhouse/blob/main/UPGRADING.md#0200)
+  says.
+- Expect `GREATEST` and `LEAST` in an agent's answers to return NULL
+  when an argument is NULL, and a relationship declared `OneToMany` or
+  `OneToOne` in a model of your own to be joined in the direction the spec
+  gives, so a question that two paths answer is refused as ambiguous and
+  some answers change. The executor's UPGRADING has both.
+- Expect a tool call with an argument the tool does not take to be
+  refused, naming it, and a zero `Decimal` to read `0` where it read
+  `0E-8`.
+
 ## 0.6.0
 
 The runner installs dactopus-ossie-clickhouse 0.17 and loads the
