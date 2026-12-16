@@ -61,7 +61,7 @@ build-backend = "hatchling.build"
 # install this commit; the wheel's metadata carries only the requirement
 # above, since PyPI refuses a git dependency. Goes away at 0.20.0.
 [tool.uv.sources]
-dactopus-ossie-clickhouse = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse", rev = "adff063bbc84cd8fb78096d6e6a672313daf02f6" }
+dactopus-ossie-clickhouse = { git = "https://github.com/Dactopus/dactopus-ossie-clickhouse", rev = "3559c08babc2a49ab742ed50248d396acdbd757d" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dactopus"]
